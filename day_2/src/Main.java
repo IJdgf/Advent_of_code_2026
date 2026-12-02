@@ -2,14 +2,45 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
     String text = 'r'+getText();
+    System.out.println("Part 1:");
+    calculateRoute(text);
+    System.out.println("Part 2:");
+    String text2 = rearrange(text);
+    calculateRoute(text2);
+
+}
+
+public static String rearrange(String text) { // part 2
+    char[] chars = text.toCharArray();
+
+    Character[] charArray = new Character[chars.length];
+    for (int i = 0; i < chars.length; i++) {
+        charArray[i] = chars[i];
+    }
+
+    Arrays.sort(charArray, (a, b) -> {
+        if (a == b) return 0;
+        if (calculateLettersDifference('r', (char) a) < calculateLettersDifference('r', (char) b)) return 1;
+        else return -1;
+    });
+
+    StringBuilder sb = new StringBuilder();
+    for (Character character : charArray) {
+        sb.append(character);
+    }
+    return sb.toString();
+}
+
+
+public static void calculateRoute(String text){
     int summe = 0;
     for (int i = 0; i < text.length()-1; i++) {
-        summe += calculateLetters(text.charAt(i), text.charAt(i+1));
+        summe += calculateLettersDifference(text.charAt(i), text.charAt(i+1));
     }
     System.out.println(summe);
 }
 
-public static int calculateLetters(char let1, char let2) {
+public static int calculateLettersDifference(char let1, char let2) {
     int a, b;
     a= getDict().get(let1);
     b= getDict().get(let2);
@@ -36,7 +67,7 @@ public static String getText(){
     try(BufferedReader br = Files.newBufferedReader(path)){
         String line;
         line = br.readLine().trim();
-//        System.out.println(line.length());
+//        System.out.println(line.length()); // Just a read check
 //        System.out.println(line.charAt(0));
 //        System.out.println(line.charAt(1));
 //        System.out.println(line.charAt(line.length()-2));
