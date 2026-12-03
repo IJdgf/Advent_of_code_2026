@@ -2,10 +2,37 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
     char[][] forest = getArrayFromList(readFile());
-    calculateQuadrate(forest);
+    int quantity = calculateQuadrate(forest);
+    quantity += calculateRotated(forest);
+    System.out.println("Total: " + quantity);
 }
 
-public static void calculateQuadrate(char[][] forest){
+public static int calculateRotated(char[][] forest) {
+    int summ = 0, x = 0, y = 0;
+    for (int i = 0; i < forest.length-2; i++) {
+        for (int j = 1; j < forest[i].length; j++) {
+            if (forest[i][j] == '#'){
+                for (int k = i + 1; k < forest.length - 1; k++) {
+                    for (int l = 0; l < j; l++) {
+                        if (forest[k][l] == '#') {
+                            x = j-l;
+                            y = k - i;
+                            if (i + x + y < forest.length && j + y < forest[i].length) {
+                                if(forest[k+x][l+y] == '#' && forest[i+x][j+y] == '#') {
+                                summ++;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    System.out.println("Rotated: " + summ);
+    return summ;
+}
+
+public static int calculateQuadrate(char[][] forest){
     int summ = 0;
     for(int i = 0; i < forest.length-1; i++){
         for(int j = 0; j < forest[i].length-1; j++){
@@ -25,6 +52,7 @@ public static void calculateQuadrate(char[][] forest){
         }
     }
     System.out.println(summ);
+    return summ;
 }
 
 public static List<String> readFile() {
