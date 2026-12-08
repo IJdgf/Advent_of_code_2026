@@ -13,11 +13,24 @@ public class Main {
         System.out.println(list);
         int summe = 0;
 
+        System.out.println("Part 1:");
         for(String s : list){
             summe += calculateInstruction(s);
         }
         System.out.println("Sum:");
         System.out.println(summe);
+
+        System.out.println("Part 2:");
+        int longSequence = calculateInstruction(makeLongCode(list));
+        System.out.println(longSequence);
+    }
+
+    public static String makeLongCode(List<String> list){
+        String longCode = "";
+        for(int i = 0; i < list.size(); i++){
+            longCode += list.get(i);
+        }
+        return longCode;
     }
 
     public static int calculateInstruction(String s){
