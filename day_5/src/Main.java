@@ -14,10 +14,41 @@ void main() { //16262 too low
     calculateSum();
     System.out.println(summe);
 
-    value = 173;
-    actions.get(2).run();
-    System.out.println(value);
 
+
+    System.out.println("Part 2");
+    summe = 0;
+    part2();
+    System.out.println("Calculating sum...");
+    calculateSum();
+    System.out.println(summe);
+
+}
+
+void part2(){
+    System.out.println("Starting Part 2...");
+    value = 0;
+    answers = new HashSet<>();
+    Set<Integer> frontier = new HashSet<>();
+    frontier.add(0);
+    boolean notAllDigits = true;
+    while(!frontier.isEmpty()){  // Originally: while(notAllDigits)
+//        notAllDigits = false;
+        Set<Integer> next = new HashSet<>();
+        for(int element : frontier){
+            for(int i = 1; i < 10; i++){
+                value = element;
+                actions.get(i).run();
+                if(value < 10000){
+                    if(answers.add(value)){
+                        next.add(value);
+//                        notAllDigits = true;
+                    }
+                }
+            }
+        }
+        frontier = next;
+    }
 }
 
 void calculateSum(){
@@ -32,7 +63,6 @@ void calculate1(){
         value = 0;
         actions.get(i).run();
         answers.add(value);
-        System.out.println(i);
     }
 }
 
@@ -45,7 +75,6 @@ void calculate2(){
             answers.add(value);
             value = 0;
             actions.get(i).run();
-            System.out.println(i + " - " + j);
         }
     }
 }
@@ -59,7 +88,6 @@ void calculate3(){
             for(int k = 1; k < 10; k++){
                 actions.get(k).run();
                 answers.add(value);
-                System.out.println(i + " - " + j + " - " + k);
                 value = 0;
                 actions.get(i).run();
                 actions.get(j).run();
